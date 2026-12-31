@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal Aman — Terminal Trading Solana dengan Skor Keamanan Token</title>
+<meta name="description" content="Terminal Aman: terminal trading Solana white-label Vibed dengan skor keamanan token berbahasa Indonesia — likuiditas, mint authority, freeze authority, konsentrasi holder, umur token. Fase C suite BountyCard ID untuk Vibed Hackathon.">
+<link rel="icon" type="image/png" href="assets/logo-256.png">
+<meta property="og:title" content="Terminal Aman — Cek Skor Keamanan Token Sebelum Trade">
+<meta property="og:description" content="Terminal trading Solana dengan lapisan keamanan peneliti: skor token 0–100, peringatan risiko, fee transparan. Tanpa janji keuntungan.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/logo-256.png">
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#111830; --card:#161f3d; --line:#26315c;
+    --text:#eef1ff; --muted:#aab4d8; --accent:#34d399; --accent2:#38bdf8;
+    --warn:#fbbf24; --danger:#f87171; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 420px,var(--bg) 100%);
+    color:var(--text);line-height:1.65}
+  a{color:var(--accent2)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header{padding:20px 0;display:flex;align-items:center;gap:12px}
+  header img{width:44px;height:44px;border-radius:10px}
+  header .brand{font-weight:800;font-size:1.15rem;letter-spacing:.2px}
+  header .brand span{color:var(--accent)}
+  header nav{margin-left:auto;display:none;gap:18px;font-size:.95rem}
+  header nav a{color:var(--muted);text-decoration:none}
+  header nav a:hover{color:var(--text)}
+  @media(min-width:720px){header nav{display:flex}}
+  .hero{padding:36px 0 28px}
+  .badge{display:inline-block;padding:4px 12px;border:1px solid var(--line);border-radius:999px;
+    color:var(--muted);font-size:.82rem;background:rgba(22,31,61,.6);margin-right:8px}
+  .badge.demo{border-color:var(--warn);color:var(--warn);font-weight:700}
+  h1{font-size:2rem;line-height:1.2;margin:16px 0 12px}
+  h1 .hl{color:var(--accent)}
+  @media(min-width:720px){h1{font-size:2.7rem}}
+  .lead{color:var(--muted);font-size:1.08rem;max-width:680px;margin:0 0 24px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{display:inline-block;padding:13px 22px;border-radius:12px;font-weight:700;text-decoration:none;
+    background:var(--accent);color:#06251a;border:1px solid transparent;cursor:pointer;font-size:1rem}
+  .btn.secondary{background:transparent;color:var(--text);border-color:var(--line)}
+  .btn.small{padding:8px 14px;font-size:.9rem;border-radius:10px}
+  .note{color:var(--muted);font-size:.9rem;margin-top:12px}
+  section{padding:34px 0}
+  h2{font-size:1.55rem;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 22px;max-width:720px}
+  .grid{display:grid;gap:16px;grid-template-columns:1fr}
+  @media(min-width:720px){.grid.cols3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols2{grid-template-columns:repeat(2,1fr)}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .card h3{margin:0 0 8px;font-size:1.08rem}
+  .card p{margin:0;color:var(--muted)}
+  .step .num{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--accent);
+    color:#06251a;font-weight:800;align-items:center;justify-content:center;margin-bottom:12px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);overflow:hidden}
+  th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:.88rem;text-transform:uppercase;letter-spacing:.05em}
+  tr:last-child td{border-bottom:none}
+  td.price{white-space:nowrap;font-weight:700}
+  .example{background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.35);
+    border-radius:var(--radius);padding:16px 20px;margin-top:16px;color:var(--muted)}
+  .example strong{color:var(--text)}
+  .warnbox{background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.4);
+    border-radius:var(--radius);padding:16px 20px;margin-top:16px;color:var(--muted)}
+  .warnbox strong{color:var(--warn)}
+  .dangerbox{background:rgba(248,113,113,.07);border:1px solid rgba(248,113,113,.45);
+    border-radius:var(--radius);padding:16px 20px;margin-top:16px;color:var(--muted)}
+  .dangerbox strong{color:var(--danger)}
+  ul.check{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  @media(min-width:720px){ul.check{grid-template-columns:1fr 1fr}}
+  ul.check li{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 18px 16px 48px;position:relative;color:var(--muted)}
+  ul.check li strong{color:var(--text);display:block;margin-bottom:2px}
+  ul.check li::before{content:"✓";position:absolute;left:16px;top:14px;width:22px;height:22px;
+    border-radius:50%;background:rgba(52,211,153,.15);color:var(--accent);font-weight:800;
+    display:flex;align-items:center;justify-content:center;font-size:.85rem}
+  details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 20px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:700}
+  details p{color:var(--muted);margin:10px 0 2px}
+  .phases{display:grid;gap:16px;grid-template-columns:1fr}
+  @media(min-width:720px){.phases{grid-template-columns:repeat(3,1fr)}}
+  .phase{border:1px dashed var(--line);border-radius:var(--radius);padding:18px;color:var(--muted)}
+  .phase strong{color:var(--text)}
+  .phase .tag{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent2)}
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.92rem}
+  footer a{color:var(--muted)}
+  .disclaimer{font-size:.85rem;color:#7e89b3;margin-top:14px}
+  /* Demo terminal */
+  .demoapp{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .demoapp .demohead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+  .demoapp .demohead strong{font-size:1.05rem}
+  .tokenlist{display:grid;gap:10px;margin-bottom:18px}
+  .tokenrow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;
+    background:rgba(11,16,32,.55);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;color:var(--text);font:inherit}
+  .tokenrow:hover{border-color:var(--accent2)}
+  .tokenrow.active{border-color:var(--accent)}
+  .tokenrow .sym{font-weight:800}
+  .tokenrow .nm{color:var(--muted);font-size:.9rem}
+  .tokenrow .meta{margin-left:auto;text-align:right;color:var(--muted);font-size:.88rem}
+  .score{font-weight:800;font-size:1.15rem;min-width:64px;text-align:center;
+    border-radius:10px;padding:6px 8px}
+  .score.good{background:rgba(52,211,153,.15);color:var(--accent)}
+  .score.mid{background:rgba(251,191,36,.15);color:var(--warn)}
+  .score.bad{background:rgba(248,113,113,.15);color:var(--danger)}
+  .detail{border-top:1px solid var(--line);padding-top:18px}
+  .detail h3{margin:0 0 4px}
+  .verdict{font-weight:700;margin:0 0 14px}
+  .factor{margin-bottom:12px}
+  .factor .frow{display:flex;justify-content:space-between;gap:12px;font-size:.95rem}
+  .factor .frow .val{color:var(--muted);text-align:right}
+  .bar{height:8px;border-radius:99px;background:rgba(11,16,32,.8);overflow:hidden;margin-top:5px}
+  .bar i{display:block;height:100%;border-radius:99px}
+  .bar i.good{background:var(--accent)} .bar i.mid{background:var(--warn)} .bar i.bad{background:var(--danger)}
+  .factor p{margin:5px 0 0;color:var(--muted);font-size:.9rem}
+  ul.warns{margin:14px 0 0;padding-left:20px;color:var(--muted)}
+  ul.warns li{margin-bottom:6px}
+  ul.warns strong{color:var(--warn)}
+  .simgrid{display:grid;gap:14px;grid-template-columns:1fr}
+  @media(min-width:720px){.simgrid{grid-template-columns:1fr 1fr}}
+  label.flabel{display:block;font-size:.92rem;color:var(--muted);margin-bottom:6px}
+  select,input[type=number]{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);
+    background:rgba(11,16,32,.7);color:var(--text);font:inherit}
+  input[type=range]{width:100%}
+  .bigscore{font-size:2.6rem;font-weight:800;line-height:1}
+  .calc-out{display:grid;gap:8px;margin-top:16px;color:var(--muted)}
+  .calc-out .row{display:flex;justify-content:space-between;gap:12px}
+  .calc-out .row strong{color:var(--text)}
+  code{background:rgba(11,16,32,.8);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.9em}
+  pre{background:rgba(11,16,32,.8);border:1px solid var(--line);border-radius:12px;padding:16px;
+    overflow-x:auto;font-size:.86rem;line-height:1.55}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="assets/logo-256.png" alt="Logo Terminal Aman">
+    <div class="brand">Terminal <span>Aman</span></div>
+    <nav>
+      <a href="#demo">Demo skor</a>
+      <a href="#faktor">Faktor</a>
+      <a href="#fee">Fee</a>
+      <a href="#checklist">Checklist</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <span class="badge">Fase C · Suite BountyCard ID</span>
+    <span class="badge demo">Mode demo — data contoh</span>
+    <h1>Cek skor keamanan token <span class="hl">sebelum</span> trade, bukan sesudahnya.</h1>
+    <p class="lead">Terminal Aman adalah terminal trading Solana white-label Vibed dengan lapisan
+    keamanan berbahasa Indonesia: setiap token dinilai 0–100 dari likuiditas, mint authority,
+    freeze authority, konsentrasi holder, dan umur token. Skor bukan rekomendasi beli dan
+    bukan janji keuntungan — skor hanya menunjukkan seberapa mudah token itu bisa menyakitimu.</p>
+    <div class="cta">
+      <a class="btn" href="#demo">Coba demo skor token</a>
+      <a class="btn secondary" href="#fee">Lihat fee apa adanya</a>
+    </div>
+    <p class="note">Halaman ini demo interaktif dengan token contoh fiktif. Terminal sungguhan
+    berjalan di link hosted Vibed <code>vibed.cards/t/&lt;nama&gt;</code> setelah setup di partner
+    panel — <strong>link resmi Terminal Aman menyusul setelah setup selesai</strong>, jangan percaya
+    link terminal lain yang mengatasnamakan Terminal Aman.</p>
+  </div>
+
+  <section id="demo">
+    <h2>Demo: daftar token &amp; skor keamanan</h2>
+    <p class="sub">Empat token contoh fiktif dengan profil risiko berbeda. Ketuk satu token untuk
+    melihat rincian faktor dan peringatannya. Di terminal sungguhan, data yang sama diambil dari
+    Terminal API Vibed (likuiditas, holder teratas) dan data on-chain Solana (authority, umur).</p>
+    <div class="demoapp">
+      <div class="demohead">
+        <strong>Token contoh</strong>
+        <span class="badge demo">Mode demo</span>
+        <span class="note" style="margin:0">Skor 0–100 · makin tinggi makin kecil risiko strukturalnya</span>
+      </div>
+      <div class="tokenlist" id="tokenlist"></div>
+      <div class="detail" id="detail"></div>
+    </div>
+    <div class="dangerbox"><strong>Skor tinggi bukan berarti aman, apalagi menguntungkan.</strong>
+    Token berskor 95 pun bisa turun 90% karena pasar. Skor ini hanya menyaring risiko struktural:
+    rug pull, mint tanpa batas, freeze sepihak, dan likuiditas tipis. Keputusan trade tetap
+    tanggung jawabmu, dan uang yang tidak siap hilang jangan dipakai trading.</div>
+  </section>
+
+  <section id="simulator">
+    <h2>Simulator: nilai token versimu sendiri</h2>
+    <p class="sub">Ubah kelima faktor di bawah dan lihat skornya bergerak. Ini cara tercepat
+    memahami kenapa satu faktor buruk bisa menjatuhkan seluruh penilaian.</p>
+    <div class="demoapp">
+      <div class="simgrid">
+        <div>
+          <label class="flabel" for="sim-liq">Likuiditas pool</label>
+          <select id="sim-liq">
+            <option value="25">Di atas $1 juta</option>
+            <option value="18">$250 ribu – $1 juta</option>
+            <option value="11" selected>$50 ribu – $250 ribu</option>
+            <option value="5">$10 ribu – $50 ribu</option>
+            <option value="1">Di bawah $10 ribu</option>
+          </select>
+        </div>
+        <div>
+          <label class="flabel" for="sim-mint">Mint authority</label>
+          <select id="sim-mint">
+            <option value="20" selected>Sudah dicabut (revoked)</option>
+            <option value="0">Masih aktif di deployer</option>
+          </select>
+        </div>
+        <div>
+          <label class="flabel" for="sim-freeze">Freeze authority</label>
+          <select id="sim-freeze">
+            <option value="15" selected>Sudah dicabut (revoked)</option>
+            <option value="0">Masih aktif di deployer</option>
+          </select>
+        </div>
+        <div>
+          <label class="flabel" for="sim-holder">Konsentrasi 10 holder teratas</label>
+          <select id="sim-holder">
+            <option value="25">Di bawah 15% suplai</option>
+            <option value="17" selected>15–30% suplai</option>
+            <option value="9">30–50% suplai</option>
+            <option value="2">Di atas 50% suplai</option>
+          </select>
+        </div>
+        <div>
+          <label class="flabel" for="sim-age">Umur token</label>
+          <select id="sim-age">
+            <option value="15">Di atas 1 tahun</option>
+            <option value="11" selected>3–12 bulan</option>
+            <option value="6">1 minggu – 3 bulan</option>
+            <option value="1">Di bawah 1 minggu</option>
+          </select>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px">
+          <div class="bigscore" id="sim-score">–</div>
+          <p class="verdict" id="sim-verdict" style="margin:0"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faktor">
+    <h2>Lima faktor skor, dijelaskan jujur</h2>
+    <p class="sub">Bobot total 100 poin. Tidak ada faktor harga, momentum, atau "potensi naik" —
+    itu wilayah spekulasi, bukan keamanan.</p>
+    <div class="grid cols2">
+      <div class="card"><h3>Likuiditas — 25 poin</h3>
+        <p>Uang sungguhan di pool yang bisa menyerap penjualanmu. Likuiditas tipis berarti
+        harga mudah digerakkan satu wallet dan kamu mungkin tidak bisa keluar tanpa rugi besar.
+        Di bawah $10 ribu, anggap token itu belum layak disentuh.</p></div>
+      <div class="card"><h3>Mint authority — 20 poin</h3>
+        <p>Kalau deployer masih bisa mencetak token baru, suplai bisa digelembungkan kapan saja
+        dan nilaimu terdilusi tanpa peringatan. Authority yang sudah dicabut (revoked) tidak bisa
+        dikembalikan — itu satu-satunya bentuk janji yang bisa diverifikasi on-chain.</p></div>
+      <div class="card"><h3>Freeze authority — 15 poin</h3>
+        <p>Kalau masih aktif, deployer bisa membekukan token di wallet siapa pun, termasuk
+        milikmu, sehingga tidak bisa dijual. Token yang tidak bisa dijual nilainya nol untukmu.</p></div>
+      <div class="card"><h3>Konsentrasi holder — 25 poin</h3>
+        <p>Kalau 10 wallet teratas memegang mayoritas suplai, satu keputusan jual dari mereka
+        bisa menghancurkan harga. Data holder teratas tersedia dari Terminal API
+        (<code>GET /tokens/{mint}/holders</code>).</p></div>
+      <div class="card"><h3>Umur token — 15 poin</h3>
+        <p>Token berumur hitungan hari belum melewati satu siklus kepanikan pun. Umur bukan
+        jaminan, tapi token lama yang likuiditas dan holdernya tetap sehat sudah membuktikan
+        lebih banyak daripada token yang baru lahir kemarin.</p></div>
+      <div class="card"><h3>Yang tidak dinilai skor ini</h3>
+        <p>Kualitas tim, kegunaan produk, arah harga, dan apakah token ini "akan naik". Skor
+        keamanan menyaring cara-cara kamu bisa dirugikan secara struktural; sisanya tetap
+        pertaruhan pasar yang harus kamu nilai sendiri.</p></div>
+    </div>
+  </section>
+
+  <section id="fee">
+    <h2>Fee trading, apa adanya</h2>
+    <p class="sub">Terminal white-label Vibed: builder mengatur fee sendiri 0–1,8% per trade,
+    dibayar USDC langsung ke payout wallet builder di transaksi yang sama; Vibed menambah 0,2%.
+    Usulan fee Terminal Aman <strong>0,5%</strong>, jadi total fee 0,7% per trade. Wallet-mu
+    sendiri yang menandatangani setiap trade — Vibed dan Terminal Aman tidak memegang danamu.
+    Beli memakai USDC, jual dibayar USDC, dan wallet perlu sedikit SOL untuk fee jaringan.</p>
+    <div class="demoapp">
+      <div class="simgrid">
+        <div>
+          <label class="flabel" for="fee-amount">Nilai trade (USDC, $1–$10.000 per quote)</label>
+          <input type="number" id="fee-amount" value="100" min="1" max="10000" step="1">
+        </div>
+        <div>
+          <label class="flabel" for="fee-builder">Fee builder Terminal Aman: <strong id="fee-builder-label">0,5%</strong></label>
+          <input type="range" id="fee-builder" min="0" max="1.8" step="0.1" value="0.5">
+        </div>
+      </div>
+      <div class="calc-out" id="fee-out"></div>
+      <p class="note">Perkiraan sebelum slippage dan dampak harga (price impact) pool, dan belum
+      termasuk fee jaringan Solana yang dibayar dalam SOL. Quote sungguhan dari Terminal API
+      (<code>POST /quote</code>) menampilkan jumlah diterima dan fee persisnya sebelum kamu
+      menandatangani apa pun.</p>
+    </div>
+  </section>
+
+  <section id="cara">
+    <h2>Cara kerja terminal white-label</h2>
+    <p class="sub">Tanpa backend trading sendiri: Vibed menyediakan data pasar dan eksekusi,
+    Terminal Aman menyediakan brand, skor keamanan, dan edukasi berbahasa Indonesia.</p>
+    <div class="grid cols3">
+      <div class="card step"><span class="num">1</span><h3>Setup di partner panel</h3>
+        <p>Tab Terminal di <a href="https://vibed.cards/developers">vibed.cards/developers</a>:
+        nama, logo, warna aksen, fee builder, dan payout wallet. Hasilnya link hosted
+        <code>vibed.cards/t/&lt;nama&gt;</code> plus publishable key untuk app sendiri.</p></div>
+      <div class="card step"><span class="num">2</span><h3>Cek skor sebelum trade</h3>
+        <p>Daftar token, pencarian, candle, trade terakhir, dan holder teratas dari Terminal API
+        (<code>https://vibed.cards/api/v1/terminal</code>), digabung cek authority on-chain
+        menjadi skor 0–100 seperti demo di atas.</p></div>
+      <div class="card step"><span class="num">3</span><h3>Wallet-mu yang tanda tangan</h3>
+        <p>Quote → transaksi dibangun API → wallet kamu (Phantom, Solflare, Backpack)
+        menandatangani tanpa diubah → submit. Dana tidak pernah dititipkan ke Terminal Aman.</p></div>
+    </div>
+    <div class="warnbox"><strong>Status jujur:</strong> halaman ini demo skor dan kalkulator fee.
+    Setup terminal di panel (nama, fee, payout wallet) adalah langkah pemilik akun dan belum
+    dilakukan saat halaman ini dibuat, jadi link hosted resmi belum ada. Begitu setup selesai,
+    link resmi diumumkan di halaman ini dan kanal resmi suite BountyCard ID.</div>
+  </section>
+
+  <section id="checklist">
+    <h2>Checklist keamanan sebelum trade</h2>
+    <p class="sub">Dari sudut pandang peneliti keamanan, untuk komunitas yang sering jadi target
+    token jebakan.</p>
+    <ul class="check">
+      <li><strong>Verifikasi mint address, bukan nama</strong>Token palsu meniru nama dan logo token terkenal. Selalu cocokkan alamat mint dari sumber resmi sebelum trade.</li>
+      <li><strong>Cek authority dulu</strong>Mint dan freeze authority yang masih aktif adalah bendera merah terbesar. Skor di bawah 50 berarti risiko struktural tinggi.</li>
+      <li><strong>Uji jual kecil dulu</strong>Token honeypot bisa dibeli tapi tidak bisa dijual. Trade pertama selalu nominal kecil dan langsung uji jual kembali.</li>
+      <li><strong>Waspada likuiditas yang bisa ditarik</strong>Likuiditas besar hari ini bisa hilang besok kalau tidak terkunci. Perhatikan perubahan likuiditas, bukan hanya angkanya.</li>
+      <li><strong>Jangan percaya janji keuntungan</strong>Siapa pun yang menjanjikan profit pasti dari token, termasuk yang mengatasnamakan Terminal Aman, adalah penipu.</li>
+      <li><strong>Seed phrase tidak pernah diminta</strong>Terminal resmi hanya meminta tanda tangan transaksi di wallet-mu. Admin tidak akan pernah meminta seed phrase atau private key.</li>
+    </ul>
+  </section>
+
+  <section id="suite">
+    <h2>Satu brand, tiga white-label</h2>
+    <p class="sub">Terminal Aman adalah fase terakhir suite BountyCard ID untuk Vibed Hackathon.</p>
+    <div class="phases">
+      <div class="phase"><span class="tag">Fase A · Live</span>
+        <p><strong>BountyCard ID</strong> — bot kartu Telegram
+        <a href="https://t.me/BountyCardIDBot">@BountyCardIDBot</a>,
+        <a href="https://vibed.cards/join/bountycardid">join link resmi</a>, dan
+        <a href="https://robetz1487.github.io/bountycard-id/">landing page</a> virtual card
+        untuk penerima USDC di Indonesia.</p></div>
+      <div class="phase"><span class="tag">Fase B · Live</span>
+        <p><strong>ShieldCard</strong> — kartu online sekali pakai untuk langganan dan trial via
+        Cards API. <a href="https://robetz1487.github.io/shieldcard/">Coba demonya</a>.</p></div>
+      <div class="phase"><span class="tag">Fase C · Halaman ini</span>
+        <p><strong>Terminal Aman</strong> — terminal trading Solana dengan skor keamanan token.
+        Track Social trading. Link hosted resmi menyusul setelah setup panel.</p></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Pertanyaan yang sering muncul</h2>
+    <details><summary>Apakah skor tinggi berarti token akan naik?</summary>
+      <p>Tidak. Skor hanya menilai risiko struktural (rug pull, mint, freeze, konsentrasi,
+      likuiditas tipis). Harga tetap bisa jatuh karena pasar. Halaman ini tidak memberi
+      rekomendasi beli atau jual token apa pun.</p></details>
+    <details><summary>Token di demo ini token sungguhan?</summary>
+      <p>Bukan. Keempatnya contoh fiktif dengan profil risiko berbeda untuk menunjukkan cara
+      skor bekerja. Di terminal sungguhan, daftar token dan datanya datang dari Terminal API
+      Vibed dan data on-chain Solana.</p></details>
+    <details><summary>Berapa biaya trading di Terminal Aman?</summary>
+      <p>Fee builder usulan 0,5% + fee Vibed 0,2% = total 0,7% per trade, di luar slippage,
+      dampak harga pool, dan fee jaringan Solana dalam SOL. Quote sebelum tanda tangan
+      menampilkan angka persisnya.</p></details>
+    <details><summary>Apakah dana saya dititipkan ke Terminal Aman?</summary>
+      <p>Tidak. Wallet kamu sendiri yang menandatangani setiap transaksi; beli memakai USDC
+      dari wallet-mu dan hasil jual kembali sebagai USDC ke wallet-mu.</p></details>
+    <details><summary>Kapan link terminal resminya live?</summary>
+      <p>Setelah setup tab Terminal di partner panel Vibed selesai (nama, logo, fee, payout
+      wallet). Link resmi akan diumumkan di halaman ini; abaikan link lain yang mengatasnamakan
+      Terminal Aman sebelum pengumuman itu.</p></details>
+    <details><summary>Siapa yang menjalankan Terminal Aman?</summary>
+      <p>Robetz1487, peneliti keamanan smart contract solo dari Indonesia, sebagai fase C suite
+      BountyCard ID untuk Vibed Hackathon di Solana.</p></details>
+  </section>
+
+  <footer>
+    <p>Terminal Aman · Fase C suite BountyCard ID · Dibangun di atas white-label trading terminal
+    <a href="https://vibed.cards/hackathon">Vibed</a> ·
+    <a href="https://github.com/robetz1487">GitHub Robetz1487</a> ·
+    Support: <a href="https://t.me/Robetz1487">@Robetz1487</a></p>
+    <p class="disclaimer">Bukan nasihat keuangan. Trading token Solana berisiko kehilangan seluruh
+    modal. Skor keamanan adalah alat saring risiko struktural, bukan jaminan keamanan atau
+    keuntungan. Halaman demo ini tidak menjalankan transaksi sungguhan.</p>
+  </footer>
+</div>
+
+<script>
+const FACTORS = [
+  {key:'liq',    name:'Likuiditas',          max:25},
+  {key:'mint',   name:'Mint authority',      max:20},
+  {key:'freeze', name:'Freeze authority',    max:15},
+  {key:'holder', name:'Konsentrasi holder',  max:25},
+  {key:'age',    name:'Umur token',          max:15},
+];
+const TOKENS = [
+  {sym:'SHAT', name:'Contoh Sehat (fiktif)', mcap:'$48 jt', liqUsd:'$2,4 jt',
+   scores:{liq:24,mint:20,freeze:15,holder:23,age:14},
+   vals:{liq:'$2,4 jt di pool',mint:'Sudah dicabut',freeze:'Sudah dicabut',holder:'10 teratas: 12% suplai',age:'2,1 tahun'},
+   notes:{liq:'Likuiditas dalam; penjualan ukuran wajar terserap tanpa guncangan besar.',
+          mint:'Suplai tidak bisa ditambah deployer.',
+          freeze:'Token di wallet-mu tidak bisa dibekukan sepihak.',
+          holder:'Kepemilikan tersebar; satu wallet sulit menggerakkan harga sendirian.',
+          age:'Sudah melewati beberapa siklus pasar.'},
+   warns:['Tetap bisa turun tajam karena pasar — skor ini bukan jaminan harga.']},
+  {sym:'WSPD', name:'Contoh Waspada (fiktif)', mcap:'$3,1 jt', liqUsd:'$180 rb',
+   scores:{liq:16,mint:20,freeze:0,holder:12,age:10},
+   vals:{liq:'$180 rb di pool',mint:'Sudah dicabut',freeze:'Masih aktif',holder:'10 teratas: 34% suplai',age:'4 bulan'},
+   notes:{liq:'Cukup untuk trade kecil; trade besar akan menggerakkan harga.',
+          mint:'Suplai terkunci.',
+          freeze:'Deployer masih bisa membekukan token siapa pun.',
+          holder:'Sepertiga suplai di 10 wallet; penjualan satu whale terasa.',
+          age:'Belum genap setengah tahun.'},
+   warns:['Freeze authority masih aktif — tokenmu bisa dibekukan dan tidak bisa dijual.',
+          'Konsentrasi holder menengah; pantau pergerakan wallet besar.']},
+  {sym:'BARU', name:'Contoh Baru (fiktif)', mcap:'$620 rb', liqUsd:'$65 rb',
+   scores:{liq:10,mint:20,freeze:15,holder:8,age:3},
+   vals:{liq:'$65 rb di pool',mint:'Sudah dicabut',freeze:'Sudah dicabut',holder:'10 teratas: 41% suplai',age:'9 hari'},
+   notes:{liq:'Tipis; keluar dalam jumlah besar akan memakan harga sendiri.',
+          mint:'Suplai terkunci sejak awal — tanda baik untuk token baru.',
+          freeze:'Tidak bisa dibekukan sepihak.',
+          holder:'Hampir separuh suplai di 10 wallet, khas token baru.',
+          age:'Baru 9 hari; belum teruji kepanikan pasar.'},
+   warns:['Umur sangat muda dan holder terkonsentrasi — kombinasi klasik token yang runtuh cepat.',
+          'Likuiditas tipis: periksa slippage sebelum trade berapa pun.']},
+  {sym:'RSKO', name:'Contoh Berisiko (fiktif)', mcap:'$210 rb', liqUsd:'$8 rb',
+   scores:{liq:3,mint:0,freeze:0,holder:2,age:1},
+   vals:{liq:'$8 rb di pool',mint:'Masih aktif',freeze:'Masih aktif',holder:'10 teratas: 68% suplai',age:'2 hari'},
+   notes:{liq:'Sangat tipis; satu penjualan kecil bisa mengosongkan pool.',
+          mint:'Deployer bisa mencetak token tanpa batas kapan saja.',
+          freeze:'Deployer bisa membekukan tokenmu kapan saja.',
+          holder:'Mayoritas suplai dikuasai segelintir wallet.',
+          age:'Baru 2 hari.'},
+   warns:['Mint dan freeze authority dua-duanya aktif — deployer memegang kendali penuh.',
+          'Likuiditas $8 rb: risiko rug pull dan honeypot sangat tinggi.',
+          'Profil seperti ini adalah pola umum token penipuan.']},
+];
+function total(t){return FACTORS.reduce((s,f)=>s+t.scores[f.key],0)}
+function band(score){return score>=80?'good':score>=50?'mid':'bad'}
+function verdict(score){
+  if(score>=80) return 'Risiko struktural relatif rendah — tetap bukan jaminan aman atau untung.';
+  if(score>=50) return 'Waspada — ada faktor risiko nyata. Pahami dulu sebelum trade.';
+  return 'Risiko struktural tinggi — pola yang sering berakhir rug pull atau dana terkunci.';
+}
+const listEl=document.getElementById('tokenlist');
+const detailEl=document.getElementById('detail');
+function renderDetail(t){
+  const score=total(t);
+  const rows=FACTORS.map(f=>{
+    const v=t.scores[f.key], pct=Math.round(v/f.max*100);
+    return `<div class="factor"><div class="frow"><span>${f.name} · ${v}/${f.max}</span>
+      <span class="val">${t.vals[f.key]}</span></div>
+      <div class="bar"><i class="${band(pct)}" style="width:${pct}%"></i></div>
+      <p>${t.notes[f.key]}</p></div>`;
+  }).join('');
+  const warns=t.warns.map(w=>`<li><strong>Peringatan:</strong> ${w}</li>`).join('');
+  detailEl.innerHTML=`<h3>${t.sym} — ${t.name}</h3>
+    <p class="verdict">Skor ${score}/100 · ${verdict(score)}</p>${rows}
+    <ul class="warns">${warns}</ul>`;
+}
+TOKENS.forEach((t,i)=>{
+  const score=total(t);
+  const b=document.createElement('button');
+  b.className='tokenrow'+(i===0?' active':'');
+  b.innerHTML=`<span><span class="sym">${t.sym}</span><br><span class="nm">${t.name}</span></span>
+    <span class="meta">Market cap ${t.mcap}<br>Likuiditas ${t.liqUsd}</span>
+    <span class="score ${band(score)}">${score}</span>`;
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.tokenrow').forEach(el=>el.classList.remove('active'));
+    b.classList.add('active'); renderDetail(t);
+  });
+  listEl.appendChild(b);
+});
+renderDetail(TOKENS[0]);
+
+const simIds=['sim-liq','sim-mint','sim-freeze','sim-holder','sim-age'];
+function renderSim(){
+  const score=simIds.reduce((s,id)=>s+parseInt(document.getElementById(id).value,10),0);
+  const el=document.getElementById('sim-score');
+  el.textContent=score+'/100';
+  el.style.color=score>=80?'var(--accent)':score>=50?'var(--warn)':'var(--danger)';
+  document.getElementById('sim-verdict').textContent=verdict(score);
+}
+simIds.forEach(id=>document.getElementById(id).addEventListener('change',renderSim));
+renderSim();
+
+function fmt(n){return '$'+n.toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function renderFee(){
+  let amount=parseFloat(document.getElementById('fee-amount').value)||0;
+  amount=Math.max(0,Math.min(10000,amount));
+  const builder=parseFloat(document.getElementById('fee-builder').value);
+  document.getElementById('fee-builder-label').textContent=builder.toFixed(1).replace('.',',')+'%';
+  const builderFee=amount*builder/100, vibedFee=amount*0.2/100, totalFee=builderFee+vibedFee;
+  document.getElementById('fee-out').innerHTML=
+    `<div class="row"><span>Nilai trade</span><strong>${fmt(amount)}</strong></div>
+     <div class="row"><span>Fee builder Terminal Aman (${builder.toFixed(1).replace('.',',')}%)</span><strong>${fmt(builderFee)}</strong></div>
+     <div class="row"><span>Fee Vibed (0,2%)</span><strong>${fmt(vibedFee)}</strong></div>
+     <div class="row"><span>Total fee (${(builder+0.2).toFixed(1).replace('.',',')}%)</span><strong>${fmt(totalFee)}</strong></div>
+     <div class="row"><span>Perkiraan nilai setelah fee*</span><strong>${fmt(amount-totalFee)}</strong></div>
+     <p class="note" style="margin:4px 0 0">*Sebelum slippage, dampak harga pool, dan fee jaringan Solana (SOL).</p>`;
+}
+document.getElementById('fee-amount').addEventListener('input',renderFee);
+document.getElementById('fee-builder').addEventListener('input',renderFee);
+renderFee();
+</script>
+</body>
+</html>
